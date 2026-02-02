@@ -1,0 +1,1916 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1B263B">
+    <meta name="description" content="BuildPro - Platform Manajemen Proyek Konstruksi All-in-One">
+    <title>BuildPro - Manajemen Proyek Konstruksi</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="#" id="manifest-placeholder">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --navy: #1B263B;
+            --orange: #F48C06;
+            --light-grey: #E0E1DD;
+            --dark-grey: #415A77;
+            --white: #FFFFFF;
+            --success: #2D6A4F;
+            --danger: #C1121F;
+            --warning: #FFB703;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #E0E1DD 0%, #d4d5d1 100%);
+            color: var(--navy);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        /* Auth Pages Styling */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--navy) 0%, #0d1b2a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-container::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(244, 140, 6, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -200px;
+            right: -200px;
+            animation: pulse 8s ease-in-out infinite;
+        }
+        
+        .auth-container::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(244, 140, 6, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            left: -150px;
+            animation: pulse 10s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+        
+        .auth-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+        
+        .auth-logo h1 {
+            color: var(--navy);
+            font-size: 2.8rem;
+            margin-bottom: 5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .auth-logo h1::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--orange);
+            border-radius: 2px;
+        }
+        
+        .auth-logo p {
+            color: var(--dark-grey);
+            font-size: 0.95rem;
+            margin-top: 15px;
+        }
+        
+        .form-control {
+            border: 2px solid var(--light-grey);
+            border-radius: 10px;
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 0.2rem rgba(244, 140, 6, 0.15);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange) 0%, #dd7b05 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #dd7b05 0%, var(--orange) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(244, 140, 6, 0.4);
+        }
+        
+        .btn-outline-primary {
+            border: 2px solid var(--orange);
+            color: var(--orange);
+            border-radius: 10px;
+            padding: 10px 28px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-outline-primary:hover {
+            background: var(--orange);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        /* Dashboard Layout */
+        .app-container {
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            width: 280px;
+            background: linear-gradient(180deg, var(--navy) 0%, #0d1b2a 100%);
+            color: var(--white);
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .sidebar-brand {
+            padding: 30px 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-brand h2 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 5px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .sidebar-brand h2::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--orange);
+        }
+        
+        .sidebar-brand p {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 10px;
+        }
+        
+        .sidebar-menu {
+            padding: 20px 0;
+        }
+        
+        .menu-item {
+            padding: 15px 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+        }
+        
+        .menu-item:hover {
+            background: rgba(244, 140, 6, 0.1);
+            border-left-color: var(--orange);
+            color: var(--white);
+        }
+        
+        .menu-item.active {
+            background: rgba(244, 140, 6, 0.15);
+            border-left-color: var(--orange);
+            color: var(--white);
+            font-weight: 600;
+        }
+        
+        .menu-item i {
+            font-size: 1.3rem;
+            width: 25px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: 280px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Top Header */
+        .top-header {
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .header-title h1 {
+            color: var(--navy);
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+        
+        .header-title p {
+            color: var(--dark-grey);
+            margin: 0;
+            font-size: 0.9rem;
+        }
+        
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 20px;
+            background: var(--light-grey);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .user-profile:hover {
+            background: var(--orange);
+            color: var(--white);
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--orange), var(--navy));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        /* Dashboard Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--navy));
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .stat-icon.orange {
+            background: linear-gradient(135deg, rgba(244, 140, 6, 0.1), rgba(244, 140, 6, 0.2));
+            color: var(--orange);
+        }
+        
+        .stat-icon.navy {
+            background: linear-gradient(135deg, rgba(27, 38, 59, 0.1), rgba(27, 38, 59, 0.2));
+            color: var(--navy);
+        }
+        
+        .stat-icon.success {
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.1), rgba(45, 106, 79, 0.2));
+            color: var(--success);
+        }
+        
+        .stat-icon.warning {
+            background: linear-gradient(135deg, rgba(255, 183, 3, 0.1), rgba(255, 183, 3, 0.2));
+            color: var(--warning);
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--navy);
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: var(--dark-grey);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Content Card */
+        .content-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+        
+        .card-header-custom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--light-grey);
+        }
+        
+        .card-header-custom h3 {
+            color: var(--navy);
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        
+        /* Table Styling */
+        .table-custom {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .table-custom thead {
+            background: linear-gradient(135deg, var(--navy), #0d1b2a);
+            color: var(--white);
+        }
+        
+        .table-custom thead th {
+            padding: 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border: none;
+        }
+        
+        .table-custom tbody tr {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .table-custom tbody tr:hover {
+            background: rgba(244, 140, 6, 0.05);
+            transform: translateX(5px);
+        }
+        
+        .table-custom tbody td {
+            padding: 18px 15px;
+            border-bottom: 1px solid var(--light-grey);
+            vertical-align: middle;
+        }
+        
+        /* Status Badges */
+        .badge-status {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .badge-ongoing {
+            background: rgba(255, 183, 3, 0.2);
+            color: #cc9200;
+        }
+        
+        .badge-completed {
+            background: rgba(45, 106, 79, 0.2);
+            color: var(--success);
+        }
+        
+        .badge-pending {
+            background: rgba(193, 18, 31, 0.2);
+            color: var(--danger);
+        }
+        
+        /* Progress Bar */
+        .progress-custom {
+            height: 10px;
+            border-radius: 10px;
+            background: var(--light-grey);
+            overflow: hidden;
+        }
+        
+        .progress-bar-custom {
+            height: 100%;
+            background: linear-gradient(90deg, var(--orange), var(--warning));
+            border-radius: 10px;
+            transition: width 0.6s ease;
+        }
+        
+        /* Bottom Navigation (Mobile) */
+        .bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            box-shadow: 0 -4px 15px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+        
+        .bottom-nav-items {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+        
+        .bottom-nav-item {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px;
+            color: var(--dark-grey);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .bottom-nav-item.active,
+        .bottom-nav-item:hover {
+            color: var(--orange);
+        }
+        
+        .bottom-nav-item i {
+            font-size: 1.4rem;
+        }
+        
+        .bottom-nav-item span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        
+        /* Modal Styling */
+        .modal-content {
+            border-radius: 15px;
+            border: none;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            background: linear-gradient(135deg, var(--navy), #0d1b2a);
+            color: var(--white);
+            border-radius: 15px 15px 0 0;
+            padding: 20px 25px;
+        }
+        
+        .modal-header h5 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+        
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+        
+        .modal-body {
+            padding: 30px 25px;
+        }
+        
+        /* Form Styling */
+        .form-label {
+            font-weight: 600;
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+            }
+            
+            .sidebar.show {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+            
+            .bottom-nav {
+                display: block;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .top-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .header-actions {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .auth-card {
+                padding: 40px 30px;
+            }
+            
+            .auth-logo h1 {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                padding: 20px 15px 80px;
+            }
+            
+            .table-custom {
+                font-size: 0.85rem;
+            }
+            
+            .table-custom thead th,
+            .table-custom tbody td {
+                padding: 12px 8px;
+            }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--light-grey);
+            border-top-color: var(--orange);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 50px auto;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Hide scrollbar but keep functionality */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: rgba(244, 140, 6, 0.5);
+            border-radius: 3px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: var(--orange);
+        }
+    </style>
+</head>
+<body>
+    <!-- App Root -->
+    <div id="app"></div>
+    
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // ==================== DATA STORAGE ====================
+        class Storage {
+            static get(key) {
+                try {
+                    return JSON.parse(localStorage.getItem(key));
+                } catch {
+                    return null;
+                }
+            }
+            
+            static set(key, value) {
+                localStorage.setItem(key, JSON.stringify(value));
+            }
+            
+            static remove(key) {
+                localStorage.removeItem(key);
+            }
+            
+            static clear() {
+                localStorage.clear();
+            }
+        }
+        
+        // ==================== AUTH MANAGER ====================
+        class AuthManager {
+            static USERS_KEY = 'buildpro_users';
+            static SESSION_KEY = 'buildpro_session';
+            
+            static hashPassword(password) {
+                // Simple hash (in production, use proper bcrypt)
+                let hash = 0;
+                for (let i = 0; i < password.length; i++) {
+                    const char = password.charCodeAt(i);
+                    hash = ((hash << 5) - hash) + char;
+                    hash = hash & hash;
+                }
+                return hash.toString(36);
+            }
+            
+            static register(name, email, password, role = 'kontraktor') {
+                const users = Storage.get(this.USERS_KEY) || [];
+                
+                // Check if email exists
+                if (users.find(u => u.email === email)) {
+                    return { success: false, message: 'Email sudah terdaftar!' };
+                }
+                
+                // Validate
+                if (!email.includes('@')) {
+                    return { success: false, message: 'Email tidak valid!' };
+                }
+                
+                if (password.length < 6) {
+                    return { success: false, message: 'Password minimal 6 karakter!' };
+                }
+                
+                const user = {
+                    id: Date.now().toString(),
+                    name,
+                    email,
+                    password: this.hashPassword(password),
+                    role,
+                    createdAt: new Date().toISOString()
+                };
+                
+                users.push(user);
+                Storage.set(this.USERS_KEY, users);
+                
+                return { success: true, message: 'Registrasi berhasil!' };
+            }
+            
+            static login(email, password, remember = false) {
+                const users = Storage.get(this.USERS_KEY) || [];
+                const hashedPassword = this.hashPassword(password);
+                
+                const user = users.find(u => u.email === email && u.password === hashedPassword);
+                
+                if (!user) {
+                    return { success: false, message: 'Email atau password salah!' };
+                }
+                
+                const session = {
+                    userId: user.id,
+                    name: user.name,
+                    email: user.email,
+                    role: user.role,
+                    remember,
+                    loginAt: new Date().toISOString()
+                };
+                
+                Storage.set(this.SESSION_KEY, session);
+                
+                return { success: true, user: session };
+            }
+            
+            static logout() {
+                Storage.remove(this.SESSION_KEY);
+            }
+            
+            static getSession() {
+                return Storage.get(this.SESSION_KEY);
+            }
+            
+            static isAuthenticated() {
+                return this.getSession() !== null;
+            }
+            
+            static updateProfile(name, email) {
+                const session = this.getSession();
+                if (!session) return { success: false, message: 'Tidak ada session!' };
+                
+                const users = Storage.get(this.USERS_KEY) || [];
+                const userIndex = users.findIndex(u => u.id === session.userId);
+                
+                if (userIndex === -1) {
+                    return { success: false, message: 'User tidak ditemukan!' };
+                }
+                
+                // Check if new email already exists (except current user)
+                if (email !== session.email) {
+                    const emailExists = users.find(u => u.email === email && u.id !== session.userId);
+                    if (emailExists) {
+                        return { success: false, message: 'Email sudah digunakan!' };
+                    }
+                }
+                
+                users[userIndex].name = name;
+                users[userIndex].email = email;
+                Storage.set(this.USERS_KEY, users);
+                
+                session.name = name;
+                session.email = email;
+                Storage.set(this.SESSION_KEY, session);
+                
+                return { success: true, message: 'Profile berhasil diupdate!' };
+            }
+        }
+        
+        // ==================== SAMPLE DATA ====================
+        const sampleProjects = [
+            {
+                id: 1,
+                name: 'Renovasi Rumah Pak Budi',
+                client: 'Budi Santoso',
+                location: 'Jakarta Selatan',
+                budget: 250000000,
+                spent: 175000000,
+                progress: 70,
+                status: 'ongoing',
+                deadline: '2026-03-15',
+                workers: 8
+            },
+            {
+                id: 2,
+                name: 'Pembangunan Ruko 3 Lantai',
+                client: 'PT Sejahtera Makmur',
+                location: 'Tangerang',
+                budget: 850000000,
+                spent: 425000000,
+                progress: 50,
+                status: 'ongoing',
+                deadline: '2026-06-30',
+                workers: 15
+            },
+            {
+                id: 3,
+                name: 'Renovasi Kantor',
+                client: 'CV Digital Prima',
+                location: 'Jakarta Pusat',
+                budget: 150000000,
+                spent: 150000000,
+                progress: 100,
+                status: 'completed',
+                deadline: '2026-01-20',
+                workers: 6
+            },
+            {
+                id: 4,
+                name: 'Pembangunan Kos-kosan',
+                client: 'Ibu Siti',
+                location: 'Depok',
+                budget: 500000000,
+                spent: 50000000,
+                progress: 10,
+                status: 'pending',
+                deadline: '2026-09-01',
+                workers: 0
+            }
+        ];
+        
+        const sampleMaterials = [
+            { id: 1, name: 'Semen 50kg', supplier: 'Toko Bangunan Jaya', price: 75000, stock: 200, unit: 'sak' },
+            { id: 2, name: 'Batu Bata Merah', supplier: 'UD Merah Putih', price: 800, stock: 5000, unit: 'buah' },
+            { id: 3, name: 'Pasir Cor', supplier: 'CV Pasir Kencana', price: 350000, stock: 50, unit: 'm3' },
+            { id: 4, name: 'Besi Beton 12mm', supplier: 'Toko Besi Kuat', price: 185000, stock: 100, unit: 'batang' },
+            { id: 5, name: 'Cat Tembok Putih', supplier: 'Toko Cat Warna', price: 95000, stock: 80, unit: 'kaleng' }
+        ];
+        
+        const sampleWorkers = [
+            { id: 1, name: 'Joko Susilo', role: 'Mandor', project: 'Renovasi Rumah Pak Budi', salary: 150000, attendance: 22 },
+            { id: 2, name: 'Bambang', role: 'Tukang Batu', project: 'Renovasi Rumah Pak Budi', salary: 120000, attendance: 20 },
+            { id: 3, name: 'Slamet', role: 'Tukang Cat', project: 'Pembangunan Ruko 3 Lantai', salary: 110000, attendance: 24 },
+            { id: 4, name: 'Ahmad', role: 'Tukang Kayu', project: 'Renovasi Kantor', salary: 125000, attendance: 21 },
+            { id: 5, name: 'Eko', role: 'Tukang Listrik', project: 'Pembangunan Ruko 3 Lantai', salary: 130000, attendance: 23 }
+        ];
+        
+        // ==================== APP ROUTER ====================
+        class Router {
+            static currentPage = 'login';
+            
+            static navigate(page) {
+                this.currentPage = page;
+                this.render();
+            }
+            
+            static render() {
+    const app = document.getElementById('app');
+
+    if (!AuthManager.isAuthenticated() && this.currentPage !== 'register') {
+        app.innerHTML = this.loginPage();
+        this.attachAuthListeners();
+    } 
+    else if (this.currentPage === 'register') {
+        app.innerHTML = this.registerPage();
+        this.attachAuthListeners();
+    } 
+    else {
+        app.innerHTML = this.dashboardLayout();
+        this.attachEventListeners();
+    }
+}
+            static attachAuthListeners() {
+
+    // ===== LOGIN =====
+    const loginForm = document.getElementById('loginForm');
+    if (loginForm) {
+        loginForm.addEventListener('submit', () => {
+            const email = loginEmail.value;
+            const password = loginPassword.value;
+            const remember = rememberMe.checked;
+
+            const result = AuthManager.login(email, password, remember);
+
+            if (!result.success) {
+                showToast(result.message, 'danger');
+            } else {
+                showToast('Login berhasil!', 'success');
+                Router.navigate('dashboard');
+            }
+        });
+    }
+
+    // ===== REGISTER =====
+    const registerForm = document.getElementById('registerForm');
+    if (registerForm) {
+        registerForm.addEventListener('submit', () => {
+            const result = AuthManager.register(
+                regName.value,
+                regEmail.value,
+                regPassword.value,
+                regRole.value
+            );
+
+            if (!result.success) {
+                showToast(result.message, 'danger');
+            } else {
+                showToast('Registrasi berhasil, silakan login!', 'success');
+                Router.navigate('login');
+            }
+        });
+    }
+}
+
+            
+            // ==================== AUTH PAGES ====================
+            static loginPage() {
+                return `
+                    <div class="auth-container">
+                        <div class="auth-card fade-in">
+                            <div class="auth-logo">
+                                <h1>BuildPro</h1>
+                                <p>Platform Manajemen Proyek Konstruksi</p>
+                            </div>
+                            
+                            <form id="loginForm" onsubmit="return false;">
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="loginEmail" placeholder="nama@email.com" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="loginPassword" placeholder="Minimal 6 karakter" required>
+                                </div>
+                                
+                                <div class="form-check mb-4">
+                                    <input class="form-check-input" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label" for="rememberMe">
+                                        Ingat Saya
+                                    </label>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Masuk
+                                </button>
+                                
+                                <div class="text-center">
+                                    <p class="mb-2">Belum punya akun? <a href="#" onclick="Router.navigate('register')" style="color: var(--orange); font-weight: 600;">Daftar Sekarang</a></p>
+                                    <a href="#" style="color: var(--dark-grey); font-size: 0.9rem;">Lupa Password?</a>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            static registerPage() {
+                return `
+                    <div class="auth-container">
+                        <div class="auth-card fade-in">
+                            <div class="auth-logo">
+                                <h1>BuildPro</h1>
+                                <p>Daftar Akun Baru</p>
+                            </div>
+                            
+                            <form id="registerForm" onsubmit="return false;">
+                                <div class="mb-3">
+                                    <label class="form-label">Nama Lengkap</label>
+                                    <input type="text" class="form-control" id="regName" placeholder="John Doe" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="regEmail" placeholder="nama@email.com" required>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">Password</label>
+                                    <input type="password" class="form-control" id="regPassword" placeholder="Minimal 6 karakter" required>
+                                </div>
+                                
+                                <div class="mb-4">
+                                    <label class="form-label">Role</label>
+                                    <select class="form-control" id="regRole">
+                                        <option value="kontraktor">Kontraktor / Admin</option>
+                                        <option value="mandor">Mandor Proyek</option>
+        
+                                        <option value="klien">Klien / Pemilik Rumah</option>
+                                    </select>
+                                </div>
+                                
+                                <button type="submit" class="btn btn-primary w-100 mb-3">
+                                    <i class="bi bi-person-plus me-2"></i>Daftar
+                                </button>
+                                
+                                <div class="text-center">
+                                    <p>Sudah punya akun? <a href="#" onclick="Router.navigate('login')" style="color: var(--orange); font-weight: 600;">Masuk</a></p>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // ==================== DASHBOARD LAYOUT ====================
+            static dashboardLayout() {
+                const session = AuthManager.getSession();
+                const userInitial = session.name.charAt(0).toUpperCase();
+                
+                return `
+                    <!-- Sidebar -->
+                    <div class="sidebar" id="sidebar">
+                        <div class="sidebar-brand">
+                            <h2>BuildPro</h2>
+                            <p>Manajemen Konstruksi</p>
+                        </div>
+                        
+                        <div class="sidebar-menu">
+                            <a class="menu-item ${this.currentPage === 'dashboard' ? 'active' : ''}" onclick="Router.navigate('dashboard')">
+                                <i class="bi bi-speedometer2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'projects' ? 'active' : ''}" onclick="Router.navigate('projects')">
+                                <i class="bi bi-kanban"></i>
+                                <span>Proyek</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'materials' ? 'active' : ''}" onclick="Router.navigate('materials')">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Material</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'workers' ? 'active' : ''}" onclick="Router.navigate('workers')">
+                                <i class="bi bi-people"></i>
+                                <span>SDM / Tukang</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'finance' ? 'active' : ''}" onclick="Router.navigate('finance')">
+                                <i class="bi bi-cash-coin"></i>
+                                <span>Keuangan</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'reports' ? 'active' : ''}" onclick="Router.navigate('reports')">
+                                <i class="bi bi-file-earmark-text"></i>
+                                <span>Laporan</span>
+                            </a>
+                            <a class="menu-item ${this.currentPage === 'profile' ? 'active' : ''}" onclick="Router.navigate('profile')">
+                                <i class="bi bi-person-circle"></i>
+                                <span>Profile</span>
+                            </a>
+                            <a class="menu-item" onclick="handleLogout()">
+                                <i class="bi bi-box-arrow-right"></i>
+                                <span>Logout</span>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Main Content -->
+                    <div class="main-content">
+                        <div class="top-header">
+                            <div class="header-title">
+                                <h1>${this.getPageTitle()}</h1>
+                                <p>${new Date().toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</p>
+                            </div>
+                            
+                            <div class="header-actions">
+                                <div class="user-profile">
+                                    <div class="user-avatar">${userInitial}</div>
+                                    <div>
+                                        <div style="font-weight: 600; font-size: 0.9rem;">${session.name}</div>
+                                        <div style="font-size: 0.75rem; opacity: 0.7;">${session.role}</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        ${this.getPageContent()}
+                    </div>
+                    
+                    <!-- Bottom Navigation (Mobile) -->
+                    <div class="bottom-nav">
+                        <div class="bottom-nav-items">
+                            <a class="bottom-nav-item ${this.currentPage === 'dashboard' ? 'active' : ''}" onclick="Router.navigate('dashboard')">
+                                <i class="bi bi-speedometer2"></i>
+                                <span>Dashboard</span>
+                            </a>
+                            <a class="bottom-nav-item ${this.currentPage === 'projects' ? 'active' : ''}" onclick="Router.navigate('projects')">
+                                <i class="bi bi-kanban"></i>
+                                <span>Proyek</span>
+                            </a>
+                            <a class="bottom-nav-item ${this.currentPage === 'materials' ? 'active' : ''}" onclick="Router.navigate('materials')">
+                                <i class="bi bi-box-seam"></i>
+                                <span>Material</span>
+                            </a>
+                            <a class="bottom-nav-item ${this.currentPage === 'workers' ? 'active' : ''}" onclick="Router.navigate('workers')">
+                                <i class="bi bi-people"></i>
+                                <span>SDM</span>
+                            </a>
+                            <a class="bottom-nav-item ${this.currentPage === 'profile' ? 'active' : ''}" onclick="Router.navigate('profile')">
+                                <i class="bi bi-person"></i>
+                                <span>Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            static getPageTitle() {
+                const titles = {
+                    dashboard: 'Dashboard',
+                    projects: 'Manajemen Proyek',
+                    materials: 'E-Procurement Material',
+                    workers: 'Manajemen SDM',
+                    finance: 'Keuangan',
+                    reports: 'Laporan',
+                    profile: 'Profile Saya'
+                };
+                return titles[this.currentPage] || 'Dashboard';
+            }
+            
+            static getPageContent() {
+                const pages = {
+                    dashboard: this.dashboardPage(),
+                    projects: this.projectsPage(),
+                    materials: this.materialsPage(),
+                    workers: this.workersPage(),
+                    finance: this.financePage(),
+                    reports: this.reportsPage(),
+                    profile: this.profilePage()
+                };
+                return pages[this.currentPage] || this.dashboardPage();
+            }
+            
+            // ==================== DASHBOARD PAGE ====================
+            static dashboardPage() {
+                const totalBudget = sampleProjects.reduce((sum, p) => sum + p.budget, 0);
+                const totalSpent = sampleProjects.reduce((sum, p) => sum + p.spent, 0);
+                const ongoingProjects = sampleProjects.filter(p => p.status === 'ongoing').length;
+                const totalWorkers = sampleProjects.reduce((sum, p) => sum + p.workers, 0);
+                
+                return `
+                    <div class="stats-grid fade-in">
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-kanban"></i>
+                            </div>
+                            <div class="stat-value">${sampleProjects.length}</div>
+                            <div class="stat-label">Total Proyek</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon navy">
+                                <i class="bi bi-graph-up-arrow"></i>
+                            </div>
+                            <div class="stat-value">${ongoingProjects}</div>
+                            <div class="stat-label">Proyek Berjalan</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <div class="stat-value">Rp ${(totalBudget / 1000000).toFixed(0)}M</div>
+                            <div class="stat-label">Total Anggaran</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="bi bi-people-fill"></i>
+                            </div>
+                            <div class="stat-value">${totalWorkers}</div>
+                            <div class="stat-label">Total Pekerja</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Proyek Aktif</h3>
+                            <button class="btn btn-primary btn-sm" onclick="Router.navigate('projects')">
+                                <i class="bi bi-plus-circle me-1"></i> Tambah Proyek
+                            </button>
+                        </div>
+                        
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Nama Proyek</th>
+                                    <th>Klien</th>
+                                    <th>Progress</th>
+                                    <th>Budget</th>
+                                    <th>Status</th>
+                                    <th>Deadline</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sampleProjects.filter(p => p.status === 'ongoing').map(project => `
+                                    <tr onclick="showProjectDetail(${project.id})">
+                                        <td><strong>${project.name}</strong></td>
+                                        <td>${project.client}</td>
+                                        <td>
+                                            <div class="progress-custom">
+                                                <div class="progress-bar-custom" style="width: ${project.progress}%"></div>
+                                            </div>
+                                            <small>${project.progress}%</small>
+                                        </td>
+                                        <td>Rp ${(project.budget / 1000000).toFixed(0)}M</td>
+                                        <td><span class="badge-status badge-${project.status}">${project.status}</span></td>
+                                        <td>${new Date(project.deadline).toLocaleDateString('id-ID')}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            
+            // ==================== PROJECTS PAGE ====================
+            static projectsPage() {
+                return `
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Semua Proyek</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addProjectModal">
+                                <i class="bi bi-plus-circle me-2"></i>Tambah Proyek Baru
+                            </button>
+                        </div>
+                        
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Nama Proyek</th>
+                                    <th>Klien</th>
+                                    <th>Lokasi</th>
+                                    <th>Progress</th>
+                                    <th>Anggaran</th>
+                                    <th>Terpakai</th>
+                                    <th>Status</th>
+                                    <th>Pekerja</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sampleProjects.map(project => `
+                                    <tr onclick="showProjectDetail(${project.id})">
+                                        <td><strong>${project.name}</strong></td>
+                                        <td>${project.client}</td>
+                                        <td><i class="bi bi-geo-alt"></i> ${project.location}</td>
+                                        <td>
+                                            <div class="progress-custom">
+                                                <div class="progress-bar-custom" style="width: ${project.progress}%"></div>
+                                            </div>
+                                            <small>${project.progress}%</small>
+                                        </td>
+                                        <td>Rp ${(project.budget / 1000000).toFixed(1)}M</td>
+                                        <td>Rp ${(project.spent / 1000000).toFixed(1)}M</td>
+                                        <td><span class="badge-status badge-${project.status}">${project.status}</span></td>
+                                        <td>${project.workers} orang</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Add Project Modal -->
+                    <div class="modal fade" id="addProjectModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Tambah Proyek Baru</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="addProjectForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Nama Proyek</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Klien</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Lokasi</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Budget (Rp)</label>
+                                            <input type="number" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Deadline</label>
+                                            <input type="date" class="form-control" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="bi bi-save me-2"></i>Simpan Proyek
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // ==================== MATERIALS PAGE ====================
+            static materialsPage() {
+                return `
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Katalog Material Bangunan</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#orderMaterialModal">
+                                <i class="bi bi-cart-plus me-2"></i>Pesan Material
+                            </button>
+                        </div>
+                        
+                        <div class="row g-4">
+                            ${sampleMaterials.map(material => `
+                                <div class="col-md-6 col-lg-4">
+                                    <div class="stat-card">
+                                        <h5 style="color: var(--navy); margin-bottom: 10px;">${material.name}</h5>
+                                        <p style="color: var(--dark-grey); font-size: 0.9rem; margin-bottom: 15px;">
+                                            <i class="bi bi-shop"></i> ${material.supplier}
+                                        </p>
+                                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                                            <div>
+                                                <div style="font-size: 1.5rem; font-weight: 700; color: var(--orange);">
+                                                    Rp ${material.price.toLocaleString('id-ID')}
+                                                </div>
+                                                <div style="font-size: 0.85rem; color: var(--dark-grey);">per ${material.unit}</div>
+                                            </div>
+                                            <div style="text-align: right;">
+                                                <div style="font-size: 1.2rem; font-weight: 600; color: var(--success);">
+                                                    ${material.stock}
+                                                </div>
+                                                <div style="font-size: 0.85rem; color: var(--dark-grey);">Stok tersedia</div>
+                                            </div>
+                                        </div>
+                                        <button class="button" w-100" onclick="orderMaterial(${material.id})">
+                                            <i class="bi bi-cart-check me-2"></i>Pesan Sekarang
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                    
+                    <form id="orderMaterialForm">
+    <div class="mb-3">
+        <label class="form-label">Material</label>
+        <select class="form-control" id="orderMaterialId" required>
+            <option value="">Pilih Material</option>
+            ${sampleMaterials.map(m => `
+                <option value="${m.id}">
+                    ${m.name} - Rp ${m.price.toLocaleString('id-ID')}/${m.unit}
+                </option>
+            `).join('')}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Jumlah</label>
+        <input type="number" class="form-control" id="orderQty" min="1" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Proyek</label>
+        <select class="form-control" id="orderProjectId" required>
+            <option value="">Pilih Proyek</option>
+            ${sampleProjects.map(p => `
+                <option value="${p.id}">${p.name}</option>
+            `).join('')}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Alamat Pengiriman</label>
+        <textarea class="form-control" id="orderAddress" rows="3" required></textarea>
+    </div>
+
+    
+    <button type="submit" class="btn btn-primary w-100" id="submitOrderBtn">
+        <i class="bi bi-send me-2"></i>Kirim Pesanan
+    </button>
+</form>
+
+                `;
+            }
+            
+            // ==================== WORKERS PAGE ====================
+            static workersPage() {
+                return `
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Data Pekerja & Absensi</h3>
+                            <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addWorkerModal">
+                                <i class="bi bi-person-plus me-2"></i>Tambah Pekerja
+                            </button>
+                        </div>
+                        
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Nama</th>
+                                    <th>Posisi</th>
+                                    <th>Proyek</th>
+                                    <th>Upah/Hari</th>
+                                    <th>Kehadiran (hari)</th>
+                                    <th>Total Gaji</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sampleWorkers.map(worker => `
+                                    <tr>
+                                        <td><strong>${worker.name}</strong></td>
+                                        <td>${worker.role}</td>
+                                        <td>${worker.project}</td>
+                                        <td>Rp ${worker.salary.toLocaleString('id-ID')}</td>
+                                        <td>${worker.attendance}</td>
+                                        <td><strong style="color: var(--success);">Rp ${(worker.salary * worker.attendance).toLocaleString('id-ID')}</strong></td>
+                                        <td>
+                                            <button class="btn btn-sm btn-outline-primary" onclick="viewWorkerDetail(${worker.id})">
+                                                <i class="bi bi-eye"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Add Worker Modal -->
+                    <div class="modal fade" id="addWorkerModal" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-header">
+                                    <h5 class="modal-title">Tambah Pekerja Baru</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                </div>
+                                <div class="modal-body">
+                                    <form id="addWorkerForm">
+                                        <div class="mb-3">
+                                            <label class="form-label">Nama Lengkap</label>
+                                            <input type="text" class="form-control" required>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Posisi</label>
+                                            <select class="form-control" required>
+                                                <option value="">Pilih Posisi</option>
+                                                <option value="Mandor">Mandor</option>
+                                                <option value="Tukang Batu">Tukang Batu</option>
+                                                <option value="Tukang Cat">Tukang Cat</option>
+                                                <option value="Tukang Kayu">Tukang Kayu</option>
+                                                <option value="Tukang Listrik">Tukang Listrik</option>
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Proyek</label>
+                                            <select class="form-control" required>
+                                                <option value="">Pilih Proyek</option>
+                                                ${sampleProjects.map(p => `
+                                                    <option value="${p.id}">${p.name}</option>
+                                                `).join('')}
+                                            </select>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Upah per Hari (Rp)</label>
+                                            <input type="number" class="form-control" required>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="bi bi-save me-2"></i>Simpan Data
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // ==================== FINANCE PAGE ====================
+            static financePage() {
+                const totalIncome = sampleProjects.reduce((sum, p) => sum + p.budget, 0);
+                const totalExpense = sampleProjects.reduce((sum, p) => sum + p.spent, 0);
+                const profit = totalIncome - totalExpense;
+                
+                return `
+                    <div class="stats-grid fade-in">
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="bi bi-arrow-down-circle"></i>
+                            </div>
+                            <div class="stat-value">Rp ${(totalIncome / 1000000).toFixed(0)}M</div>
+                            <div class="stat-label">Total Pemasukan</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon orange">
+                                <i class="bi bi-arrow-up-circle"></i>
+                            </div>
+                            <div class="stat-value">Rp ${(totalExpense / 1000000).toFixed(0)}M</div>
+                            <div class="stat-label">Total Pengeluaran</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon navy">
+                                <i class="bi bi-cash-stack"></i>
+                            </div>
+                            <div class="stat-value">Rp ${(profit / 1000000).toFixed(0)}M</div>
+                            <div class="stat-label">Laba Bersih</div>
+                        </div>
+                    </div>
+                    
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Ringkasan Keuangan per Proyek</h3>
+                        </div>
+                        
+                        <table class="table-custom">
+                            <thead>
+                                <tr>
+                                    <th>Proyek</th>
+                                    <th>Anggaran</th>
+                                    <th>Terpakai</th>
+                                    <th>Sisa</th>
+                                    <th>% Terpakai</th>
+                                    <th>Status Keuangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${sampleProjects.map(project => {
+                                    const remaining = project.budget - project.spent;
+                                    const percentage = (project.spent / project.budget * 100).toFixed(1);
+                                    return `
+                                        <tr>
+                                            <td><strong>${project.name}</strong></td>
+                                            <td>Rp ${(project.budget / 1000000).toFixed(1)}M</td>
+                                            <td>Rp ${(project.spent / 1000000).toFixed(1)}M</td>
+                                            <td>Rp ${(remaining / 1000000).toFixed(1)}M</td>
+                                            <td>${percentage}%</td>
+                                            <td>
+                                                ${percentage < 70 ? '<span class="badge-status badge-completed">Aman</span>' :
+                                                  percentage < 90 ? '<span class="badge-status badge-ongoing">Waspada</span>' :
+                                                  '<span class="badge-status badge-pending">Kritis</span>'}
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            
+            // ==================== REPORTS PAGE ====================
+            static reportsPage() {
+                return `
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Generate Laporan</h3>
+                        </div>
+                        
+                        <div class="row g-4">
+                            <div class="col-md-6">
+                                <div class="stat-card" style="cursor: pointer;" onclick="downloadReport('laba-rugi')">
+                                    <div class="stat-icon success">
+                                        <i class="bi bi-file-earmark-pdf"></i>
+                                    </div>
+                                    <h5 style="color: var(--navy); margin-top: 15px;">Laporan Laba Rugi</h5>
+                                    <p style="color: var(--dark-grey); margin-bottom: 20px;">Download laporan keuangan semua proyek</p>
+                                    <button class="btn btn-primary w-100">
+                                        <i class="bi bi-download me-2"></i>Download PDF
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="stat-card" style="cursor: pointer;" onclick="downloadReport('progress')">
+                                    <div class="stat-icon orange">
+                                        <i class="bi bi-file-earmark-bar-graph"></i>
+                                    </div>
+                                    <h5 style="color: var(--navy); margin-top: 15px;">Laporan Progress Proyek</h5>
+                                    <p style="color: var(--dark-grey); margin-bottom: 20px;">Download laporan kemajuan semua proyek</p>
+                                    <button class="btn btn-primary w-100">
+                                        <i class="bi bi-download me-2"></i>Download PDF
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="stat-card" style="cursor: pointer;" onclick="downloadReport('material')">
+                                    <div class="stat-icon navy">
+                                        <i class="bi bi-file-earmark-spreadsheet"></i>
+                                    </div>
+                                    <h5 style="color: var(--navy); margin-top: 15px;">Laporan Pengadaan Material</h5>
+                                    <p style="color: var(--dark-grey); margin-bottom: 20px;">Download data pembelian material</p>
+                                    <button class="btn btn-primary w-100">
+                                        <i class="bi bi-download me-2"></i>Download Excel
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="stat-card" style="cursor: pointer;" onclick="downloadReport('payroll')">
+                                    <div class="stat-icon warning">
+                                        <i class="bi bi-file-earmark-text"></i>
+                                    </div>
+                                    <h5 style="color: var(--navy); margin-top: 15px;">Laporan Gaji Pekerja</h5>
+                                    <p style="color: var(--dark-grey); margin-bottom: 20px;">Download slip gaji semua pekerja</p>
+                                    <button class="btn btn-primary w-100">
+                                        <i class="bi bi-download me-2"></i>Download Excel
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // ==================== PROFILE PAGE ====================
+            static profilePage() {
+                const session = AuthManager.getSession();
+                
+                return `
+                    <div class="content-card fade-in">
+                        <div class="card-header-custom">
+                            <h3>Profile Saya</h3>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 text-center mb-4">
+                                <div class="user-avatar" style="width: 150px; height: 150px; margin: 0 auto; font-size: 3rem;">
+                                    ${session.name.charAt(0).toUpperCase()}
+                                </div>
+                                <h4 style="margin-top: 20px; color: var(--navy);">${session.name}</h4>
+                                <p style="color: var(--dark-grey);">${session.role}</p>
+                            </div>
+                            
+                            <div class="col-md-8">
+                                <form id="profileForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nama Lengkap</label>
+                                        <input type="text" class="form-control" id="profileName" value="${session.name}" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="profileEmail" value="${session.email}" required>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Role</label>
+                                        <input type="text" class="form-control" value="${session.role}" disabled>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Bergabung Sejak</label>
+                                        <input type="text" class="form-control" value="${new Date(session.loginAt).toLocaleDateString('id-ID')}" disabled>
+                                    </div>
+                                    
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-save me-2"></i>Update Profile
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // ==================== EVENT LISTENERS ====================
+            static attachEventListeners() {
+                // Login Form
+                const loginForm = document.getElementById('loginForm');
+                if (loginForm) {
+                    loginForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const email = document.getElementById('loginEmail').value;
+                        const password = document.getElementById('loginPassword').value;
+                        const remember = document.getElementById('rememberMe').checked;
+                        
+                        const result = AuthManager.login(email, password, remember);
+                        
+                        if (result.success) {
+                            this.navigate('dashboard');
+                        } else {
+                            alert(result.message);
+                        }
+                    });
+                }
+                
+                // Register Form
+                const registerForm = document.getElementById('registerForm');
+                if (registerForm) {
+                    registerForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const name = document.getElementById('regName').value;
+                        const email = document.getElementById('regEmail').value;
+                        const password = document.getElementById('regPassword').value;
+                        const role = document.getElementById('regRole').value;
+                        
+                        const result = AuthManager.register(name, email, password, role);
+                        
+                        if (result.success) {
+                            alert(result.message + ' Silakan login.');
+                            this.navigate('login');
+                        } else {
+                            alert(result.message);
+                        }
+                    });
+                }
+                
+                // Profile Form
+                const profileForm = document.getElementById('profileForm');
+                if (profileForm) {
+                    profileForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const name = document.getElementById('profileName').value;
+                        const email = document.getElementById('profileEmail').value;
+                        
+                        const result = AuthManager.updateProfile(name, email);
+                        
+                        if (result.success) {
+                            alert(result.message);
+                            this.render();
+                        } else {
+                            alert(result.message);
+                        }
+                    });
+                }
+            }
+        }
+        
+        // ==================== GLOBAL FUNCTIONS ====================
+        function handleLogout() {
+            if (confirm('Yakin ingin keluar?')) {
+                AuthManager.logout();
+                Router.navigate('login');
+            }
+        }
+        
+        function showProjectDetail(id) {
+            const project = sampleProjects.find(p => p.id === id);
+            if (project) {
+                alert(`Detail Proyek:\n\n${project.name}\nKlien: ${project.client}\nLokasi: ${project.location}\nProgress: ${project.progress}%\nBudget: Rp ${(project.budget / 1000000).toFixed(1)}M\nTerpakai: Rp ${(project.spent / 1000000).toFixed(1)}M`);
+            }
+        }
+        
+        function orderMaterial(id) {
+            const material = sampleMaterials.find(m => m.id === id);
+            if (material) {
+                alert(`Material: ${material.name}\nHarga: Rp ${material.price.toLocaleString('id-ID')}/${material.unit}\n\nSilakan lengkapi form pemesanan.`);
+            }
+        }
+        
+        function viewWorkerDetail(id) {
+            const worker = sampleWorkers.find(w => w.id === id);
+            if (worker) {
+                alert(`Detail Pekerja:\n\n${worker.name}\nPosisi: ${worker.role}\nProyek: ${worker.project}\nKehadiran: ${worker.attendance} hari\nTotal Gaji: Rp ${(worker.salary * worker.attendance).toLocaleString('id-ID')}`);
+            }
+        }
+        
+        function downloadReport(type) {
+            alert(`Fitur download laporan ${type} akan segera tersedia!\n\nLaporan akan di-generate dalam format PDF/Excel dan dikirim ke email Anda.`);
+        }
+        
+        // ==================== PWA SERVICE WORKER ====================
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'buildpro-v1';
+                    const urlsToCache = ['/'];
+                    
+                    self.addEventListener('install', event => {
+                        event.waitUntil(
+                            caches.open(CACHE_NAME)
+                                .then(cache => cache.addAll(urlsToCache))
+                        );
+                    });
+                    
+                    self.addEventListener('fetch', event => {
+                        event.respondWith(
+                            caches.match(event.request)
+                                .then(response => response || fetch(event.request))
+                        );
+                    });
+                `;
+                
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                
+                navigator.serviceWorker.register(swUrl)
+                    .then(reg => console.log('Service Worker registered'))
+                    .catch(err => console.log('Service Worker registration failed'));
+            });
+        }
+        
+        // ==================== PWA MANIFEST ====================
+        const manifest = {
+            name: 'BuildPro - Manajemen Proyek Konstruksi',
+            short_name: 'BuildPro',
+            description: 'Platform manajemen proyek konstruksi all-in-one',
+            start_url: '/',
+            display: 'standalone',
+            background_color: '#1B263B',
+            theme_color: '#1B263B',
+            icons: [
+                {
+                    src: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect fill="%23F48C06" width="100" height="100"/><text y="75" font-size="70" font-weight="bold" fill="white" font-family="sans-serif" x="50" text-anchor="middle">B</text></svg>',
+                    sizes: '512x512',
+                    type: 'image/svg+xml'
+                }
+            ]
+        };
+        
+        const manifestBlob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        document.getElementById('manifest-placeholder').setAttribute('href', manifestUrl);
+        
+        // ==================== INITIALIZE APP ====================
+        Router.render();
+        
+        // Add sample admin user if no users exist
+        if (!Storage.get(AuthManager.USERS_KEY)) {
+            AuthManager.register('Admin BuildPro', 'admin@buildpro.com', 'admin123', 'kontraktor');
+        }
+
+        function showToast(message, type = 'success') {
+    const toastEl = document.getElementById('appToast');
+    const toastMsg = document.getElementById('toastMessage');
+
+    toastEl.className = `toast text-white bg-${type} border-0`;
+    toastMsg.innerText = message;
+
+    new bootstrap.Toast(toastEl, { delay: 3000 }).show();
+}
+
+    </script>
+
+    <div class="toast-container position-fixed top-0 end-0 p-3">
+    <div id="appToast" class="toast text-white border-0">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMessage"></div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>
